@@ -1,3 +1,4 @@
+
 const authMiddleware = require("../middleware/authMiddleware");
 const express = require("express");
 const bcrypt = require("bcryptjs");
@@ -5,6 +6,16 @@ const jwt = require("jsonwebtoken");
 const Admin = require("../models/admin");
 
 const router = express.Router();
+
+// Cookie settings for local and production environments
+const isProduction = process.env.NODE_ENV === "production";
+
+const cookieOptions = {
+  httpOnly: true,
+  secure: isProduction,
+  sameSite: isProduction ? "none" : "lax",
+  path: "/"
+};
 
 // Admin Login
 router.post("/login", async (req, res) => {
@@ -27,10 +38,7 @@ router.post("/login", async (req, res) => {
       });
     }
 
-    const isMatch = await bcrypt.compare(
-      password,
-      admin.password
-    );
+    const isMatch = await bcrypt.compare(password, admin.password);
 
     if (!isMatch) {
       return res.status(401).json({
@@ -45,9 +53,7 @@ router.post("/login", async (req, res) => {
     );
 
     res.cookie("token", token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      ...cookieOptions,
       maxAge: 24 * 60 * 60 * 1000
     });
 
@@ -77,6 +83,15 @@ router.get("/check", authMiddleware, (req, res) => {
       id: req.admin.id,
       role: req.admin.role
     }
+  });
+});
+
+// Admin Logout
+router.post("/logout", (req, res) => {
+  res.clearCookie("token", cookieOptions);
+
+  res.status(200).json({
+    message: "Logout successful"
   });
 });
 

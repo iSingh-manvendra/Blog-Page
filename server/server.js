@@ -4,7 +4,7 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 
-// Load environment variables FIRST
+// Load environment variables first
 require("dotenv").config();
 
 // Import Cloudinary and routes
@@ -15,6 +15,27 @@ const blogRoutes = require("./routes/blogRoutes");
 
 const app = express();
 
+// Allowed frontend URLs
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.FRONTEND_URL
+].filter(Boolean);
+
+// Middleware
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error("Not allowed by CORS"));
+  },
+  credentials: true
+}));
+
+app.use(express.json({ limit: "15mb" }));
+app.use(cookieParser());
+
 // Test Cloudinary connection
 cloudinary.api.ping()
   .then(() => {
@@ -23,15 +44,6 @@ cloudinary.api.ping()
   .catch((error) => {
     console.error("Cloudinary connection error:", error.message);
   });
-
-// Middleware
-app.use(cors({
-  origin: "http://localhost:5173",
-  credentials: true
-}));
-
-app.use(express.json({ limit: "15mb" }));
-app.use(cookieParser());
 
 // MongoDB connection
 mongoose.connect(process.env.MONGO_URI)
@@ -52,7 +64,6 @@ app.get("/", (req, res) => {
   res.send("AnuBlog backend is running!");
 });
 
-// Test route
 app.get("/test", (req, res) => {
   res.send("Correct AnuBlog server is running!");
 });

@@ -1,4 +1,4 @@
-
+import API_URL from "../api";
 import { useState, useEffect } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 
@@ -13,7 +13,7 @@ function Navbar() {
     const checkAdminLogin = async () => {
       try {
         const response = await fetch(
-          'http://localhost:5000/api/auth/check',
+          `${API_URL}/api/auth/check`,
           {
             method: 'GET',
             credentials: 'include'

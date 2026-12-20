@@ -1,4 +1,4 @@
-
+import API_URL from "../api";
 import { useState, useEffect } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 
@@ -19,7 +19,7 @@ function EditBlog() {
     const fetchBlog = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/blogs/${id}`
+          `${API_URL}/api/blogs/${id}`
         )
 
         if (!response.ok) {
@@ -85,7 +85,7 @@ function EditBlog() {
       }
 
       const response = await fetch(
-        `http://localhost:5000/api/blogs/${id}`,
+        `${API_URL}/api/blogs/${id}`,
         {
           method: 'PUT',
           credentials: 'include',

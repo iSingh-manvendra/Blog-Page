@@ -1,4 +1,4 @@
-
+import API_URL from "../api";
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
@@ -47,7 +47,7 @@ function CreateBlog() {
       formData.append('content', content.trim())
       formData.append('image', image)
 
-      const response = await fetch('http://localhost:5000/api/blogs', {
+      const response = await fetch(`${API_URL}/api/blogs`, {
         method: 'POST',
         credentials: 'include',
         body: formData,

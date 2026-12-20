@@ -1,4 +1,4 @@
-
+import API_URL from "../api";
 import { useEffect, useState } from 'react'
 import BlogCard from '../Components/blogCard'
 
@@ -9,7 +9,7 @@ function AllStories() {
   useEffect(() => {
     const fetchBlogs = async () => {
       try {
-        const response = await fetch('http://localhost:5000/api/blogs')
+        const response = await fetch(`${API_URL}/api/blogs`)
 
         if (!response.ok) {
           throw new Error('Failed to fetch stories')

@@ -1,4 +1,4 @@
-
+import API_URL from "../api";
 import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 
@@ -9,7 +9,7 @@ function AdminDashboard() {
     // Fetch blogs from MongoDB
     const fetchBlogs = async () => {
         try {
-            const response = await fetch('http://localhost:5000/api/blogs')
+            const response = await fetch(`${API_URL}/api/blogs`)
 
             if (!response.ok) {
                 throw new Error('Could not fetch blogs')
@@ -39,7 +39,7 @@ function AdminDashboard() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/blogs/${id}`,
+                `${API_URL}/api/blogs/${id}`,
                 {
                     method: 'DELETE',
                     credentials: 'include',

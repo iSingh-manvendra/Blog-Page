@@ -1,4 +1,4 @@
-
+import API_URL from "../api";
 import { useParams, Link } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 
@@ -16,7 +16,7 @@ function BlogDetails() {
     const fetchBlog = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/blogs/${id}`
+          `${API_URL}/api/blogs/${id}`
         )
 
         if (!response.ok) {
@@ -49,7 +49,7 @@ function BlogDetails() {
     const fetchLikes = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/likes/${id}`,
+          `${API_URL}/api/likes/${id}`,
           {
             headers: {
               'x-visitor-id': visitorId,
@@ -83,7 +83,7 @@ function BlogDetails() {
       const visitorId = localStorage.getItem('anublog-visitor-id')
 
       const response = await fetch(
-        `http://localhost:5000/api/likes/${id}`,
+        `${API_URL}/api/likes/${id}`,
         {
           method: liked ? 'DELETE' : 'POST',
           headers: {

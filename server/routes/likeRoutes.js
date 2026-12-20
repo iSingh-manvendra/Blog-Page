@@ -1,6 +1,6 @@
 
 const express = require("express");
-const BlogLike = require("../models/BlogLike");
+const BlogLike = require("../models/blogLike");
 
 const router = express.Router();
 

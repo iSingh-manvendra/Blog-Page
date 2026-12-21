@@ -18,9 +18,7 @@ const app = express();
 // Allowed frontend URLs
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://ra9.vercel.app",
-  "https://ra9-git-main-manvendra15.vercel.app",
-  "https://ra9-m5kcrvm9a-manvendra15.vercel.app",
+  "https://ra9-hazel.vercel.app",
   process.env.FRONTEND_URL
 ].filter(Boolean);
 
